@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Geralds Restaurants</title>
+<meta name="description" content="Alle gemerkten Lokale aus Google Maps und Instagram – offline, durchsuchbar, mit Karte.">
+<meta name="theme-color" content="#24533F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Restaurants">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Geralds Restaurants</h1>
+      <p class="sub" id="sub">Lade Lokale …</p>
+    </div>
+    <div class="row">
+      <div class="seg" role="tablist" aria-label="Ansicht">
+        <button type="button" role="tab" id="vList" aria-selected="true">Liste</button>
+        <button type="button" role="tab" id="vMap" aria-selected="false">Karte</button>
+      </div>
+      <button class="btn" id="settingsBtn" type="button" aria-label="Einstellungen">
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>
+        <span class="hide-sm">Einstellungen</span>
+      </button>
+    </div>
+  </header>
+  <div class="stats" id="stats"></div>
+</div>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="searchrow">
+      <label class="search">
+        <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="2" fill="none"/><path d="M14 14l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="q" type="search" placeholder="Name, Ort, Bezirk oder Küche" autocomplete="off" aria-label="Lokale durchsuchen">
+      </label>
+      <select id="city" class="sel" aria-label="Stadt im Ausland" hidden></select>
+      <select id="sort" class="sel" aria-label="Sortierung">
+        <option value="reg">Nach Region</option>
+        <option value="near">In der Nähe</option>
+        <option value="rate">Beste Bewertung</option>
+        <option value="name">Name A–Z</option>
+        <option value="new">Neu dazugekommen</option>
+      </select>
+      <button class="btn" id="filterToggle" type="button" aria-expanded="false">Filter <span id="filterCount"></span></button>
+    </div>
+    <div class="quick" id="quick"></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="filters" id="filters" hidden></div>
+  <div class="resline"><span id="count"></span><button class="linkbtn" id="reset" type="button" hidden>Filter zurücksetzen</button></div>
+  <div id="list"></div>
+  <div id="map" hidden></div>
+  <p class="note" id="note"></p>
+</main>
+
+<div id="layer"></div>
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
